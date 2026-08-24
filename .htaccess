@@ -25,18 +25,25 @@ RewriteRule ^ https://flowrecia.com%{REQUEST_URI} [R=301,L]
   Require all denied
 </FilesMatch>
 
+# Política de caché.
+# El HTML se revalida para detectar inmediatamente nuevas versiones.
+# CSS y JavaScript usan caché larga porque sus URLs se versionan por contenido.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType video/mp4 "access plus 30 days"
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
 </IfModule>
-
-<Files "script.js">
-  <IfModule mod_headers.c>
-    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
-  </IfModule>
-</Files>

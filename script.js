@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const siteScript = document.querySelector('script[src$="script.js"]');
+  const siteScript = document.querySelector('script[src*="/script.js"]');
   const privacyUrl = siteScript
     ? new URL("privacidad/index.html", siteScript.src).href
     : "privacidad/index.html";
@@ -269,7 +269,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let chatInteractionTracked = false;
 
   const assistantScript = document.querySelector(
-    'script[src$="script.js"]',
+    'script[src*="/script.js"]',
   );
 
   const assistantApiUrl = assistantScript

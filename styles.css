@@ -1997,3 +1997,128 @@ footer {
   }
 
 }
+
+/* FLOWRECIA_WHATSAPP_WIDGET_V1 */
+.flowrecia-wa-widget {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 79;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.flowrecia-wa-panel {
+  width: min(330px, calc(100vw - 28px));
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  margin-bottom: 12px;
+  background: #fff;
+  color: #242424;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(0,0,0,.20);
+  border: 1px solid #e5e5e5;
+}
+
+.flowrecia-wa-panel[hidden] {
+  display: none !important;
+}
+
+.flowrecia-wa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px;
+  background: #075e54;
+  color: #fff;
+}
+
+.flowrecia-wa-header strong,
+.flowrecia-wa-header small {
+  display: block;
+  color: inherit;
+}
+
+.flowrecia-wa-header small {
+  margin-top: 5px;
+}
+
+.flowrecia-wa-close {
+  color: #fff;
+  background: transparent;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.flowrecia-wa-content {
+  padding: 16px;
+  line-height: 1.5;
+}
+
+.flowrecia-wa-content p {
+  margin: 0 0 12px;
+}
+
+.flowrecia-wa-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-top: 1px solid #eee;
+}
+
+.flowrecia-wa-link {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+  background: #25d366;
+  color: #123a26;
+}
+
+.flowrecia-wa-link:hover,
+.flowrecia-wa-link:focus-visible {
+  background: #20bd5a;
+  color: #123a26;
+}
+
+.flowrecia-wa-privacy {
+  font-size: 12px;
+  color: #555;
+}
+
+.flowrecia-wa-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 17px;
+  background: #25d366;
+  color: #123a26;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  cursor: pointer;
+}
+
+.flowrecia-wa-toggle:focus-visible,
+.flowrecia-wa-close:focus-visible {
+  outline: 3px solid #0c7c53;
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .flowrecia-wa-widget {
+    left: 10px;
+    bottom: 10px;
+  }
+
+  .flowrecia-wa-toggle {
+    padding: 12px 14px;
+  }
+}

@@ -1314,3 +1314,130 @@ document.addEventListener("click", (event) => {
   dimensiones();
   frameId = requestAnimationFrame(animar);
 });
+
+/* FLOWRECIA_WHATSAPP_WIDGET_V1 */
+(function () {
+  "use strict";
+
+  function initializeFlowreciaWhatsApp() {
+    if (document.getElementById("flowreciaWhatsappWidget")) return;
+
+    const phone = "528332395885";
+    const path = window.location.pathname;
+
+    let service = "Servicios flowrecIA";
+    let message = "Hola, quiero informacion sobre sus servicios empresariales.";
+
+    if (path.startsWith("/sitios-web/")) {
+      service = "Desarrollo de software a medida";
+      message = "Hola, quiero informacion sobre el desarrollo de un software personalizado para mi empresa.";
+    } else if (path.startsWith("/plataforma-cotizacion/")) {
+      service = "Sistema de cotizaciones a medida";
+      message = "Hola, quiero cotizar el desarrollo de un sistema de cotizaciones personalizado.";
+    }
+
+    const widget = document.createElement("aside");
+    widget.id = "flowreciaWhatsappWidget";
+    widget.className = "flowrecia-wa-widget";
+    widget.setAttribute("aria-label", "Contacto por WhatsApp");
+
+    widget.innerHTML = `
+      <section class="flowrecia-wa-panel" id="flowreciaWaPanel" hidden>
+        <header class="flowrecia-wa-header">
+          <div>
+            <strong>flowrecIA</strong>
+            <small>Asesoria comercial</small>
+          </div>
+          <button type="button" class="flowrecia-wa-close"
+            aria-label="Cerrar chat">&times;</button>
+        </header>
+
+        <div class="flowrecia-wa-content">
+          <p>¡Hola! 👋</p>
+          <p>¿Necesitas desarrollar una solucion para tu empresa?</p>
+          <p>Cuéntanos sobre tu proyecto y te ayudaremos a evaluar tus necesidades.</p>
+        </div>
+
+        <div class="flowrecia-wa-footer">
+          <a class="flowrecia-wa-link"
+            href="https://wa.me/${phone}?text=${encodeURIComponent(message)}"
+            target="_blank"
+            rel="noopener noreferrer">
+            Iniciar conversación
+          </a>
+          <a class="flowrecia-wa-privacy" href="/privacidad/">
+            Aviso de privacidad
+          </a>
+        </div>
+      </section>
+
+      <button type="button" class="flowrecia-wa-toggle"
+        aria-expanded="false" aria-controls="flowreciaWaPanel">
+        <span aria-hidden="true">✆</span>
+        <span>WhatsApp</span>
+      </button>
+    `;
+
+    document.body.appendChild(widget);
+
+    const toggle = widget.querySelector(".flowrecia-wa-toggle");
+    const panel = widget.querySelector(".flowrecia-wa-panel");
+    const close = widget.querySelector(".flowrecia-wa-close");
+    const link = widget.querySelector(".flowrecia-wa-link");
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+
+      if (open) {
+        const assistant = document.querySelector(".assistant-panel.is-open");
+        const assistantClose = document.getElementById("assistantClose");
+        if (assistant && assistantClose) assistantClose.click();
+      }
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(panel.hidden);
+    });
+
+    close.addEventListener("click", function () {
+      setOpen(false);
+      toggle.focus();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    const assistantToggle = document.getElementById("assistantToggle");
+    if (assistantToggle) {
+      assistantToggle.addEventListener("click", function () {
+        setOpen(false);
+      });
+    }
+
+    link.addEventListener("click", function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "click_whatsapp",
+        contact_channel: "whatsapp",
+        lead_source: "floating_whatsapp",
+        service_interest: service,
+        page_path: path
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeFlowreciaWhatsApp,
+      { once: true }
+    );
+  } else {
+    initializeFlowreciaWhatsApp();
+  }
+})();

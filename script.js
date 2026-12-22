@@ -223,13 +223,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         /*
-         * Conversión principal:
-         * solo se registra cuando api/contact.php respondió correctamente.
+         * Solo registra un prospecto cuando el servidor confirma que aceptó
+         * el envío del correo. El filtro antispam responde sin esta aceptación.
          */
-        trackEvent("generate_lead", {
-          lead_source: "quote_form",
-          form_id: quoteForm.id || "quoteForm",
-        });
+        if (result.lead_accepted === true) {
+          trackEvent("generate_lead", {
+            lead_source: "quote_form",
+            form_id: quoteForm.id || "quoteForm",
+          });
+        }
 
         form.reset();
         if (quoteNote) {
@@ -1314,3 +1316,4 @@ document.addEventListener("click", (event) => {
   dimensiones();
   frameId = requestAnimationFrame(animar);
 });
+

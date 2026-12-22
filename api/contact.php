@@ -11,11 +11,11 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-function respond(int $status, string $message): void
+function respond(int $status, string $message, bool $leadAccepted = false): void
 {
     http_response_code($status);
     $key = $status >= 400 ? 'error' : 'message';
-    echo json_encode([$key => $message], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    echo json_encode([$key => $message, 'lead_accepted' => $leadAccepted], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }
 
@@ -173,4 +173,5 @@ try {
     respond(502, 'No fue posible enviar la solicitud en este momento.');
 }
 
-respond(200, 'Solicitud enviada correctamente.');
+respond(200, 'Solicitud enviada correctamente.', true);
+
